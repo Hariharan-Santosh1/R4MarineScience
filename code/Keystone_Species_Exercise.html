@@ -396,7 +396,7 @@ catch_log &lt;- excel_sheets(catch_path) |&gt;
   map_dfr(\(s) read_excel(catch_path, sheet = s, col_types = &quot;text&quot;),
           .id = &quot;tab&quot;)
 
-# Create the output folders if they don&#39;t exist yet
+# Create the output folders if they don&#39;t exist yet (if required )
 dir.create(here(&quot;Output&quot;, &quot;Tables&quot;),  recursive = TRUE, showWarnings = FALSE)
 dir.create(here(&quot;Output&quot;, &quot;Figures&quot;), recursive = TRUE, showWarnings = FALSE)</code></pre>
 <p>Helpers and settings</p>
@@ -486,6 +486,7 @@ master &lt;- catch_complete |&gt;
 write_csv(master, here(&quot;Output&quot;, &quot;Tables&quot;, &quot;master_dataset.csv&quot;))</code></pre>
 <p>Phase 4: Statistical extraction</p>
 <pre class="r"><code># Deliverables list SD, Phase 4 asks for SE, so both are calculated
+# Table 1 
 se &lt;- function(x) sd(x, na.rm = TRUE) / sqrt(sum(!is.na(x)))
 
 summary_table &lt;- master |&gt;
@@ -686,6 +687,7 @@ summary_table |&gt;
 <p>Phase 5: Visual communication</p>
 <pre class="r"><code># Facet labels as plotmath: italic genus/species, upright &quot;spp.&quot;
 # e.g. &#39;italic(&quot;Acanthopagrus&quot;)~&quot;spp.&quot;&#39;
+# Figure 1 
 make_label &lt;- function(x) {
   if_else(str_detect(x, &quot; spp\\.$&quot;),
           paste0(&#39;italic(&quot;&#39;, str_remove(x, &quot; spp\\.$&quot;), &#39;&quot;)~&quot;spp.&quot;&#39;),
@@ -715,6 +717,7 @@ p</code></pre>
 <p>Stacked bar: assemblage composition by zone</p>
 <pre class="r"><code># Proportion of the total catch made up by each taxon in each zone.
 # Shows how the community shifts rather than how each species changes alone.
+# Figure 2 
 p_comp &lt;- master |&gt;
   filter(!is.na(zone)) |&gt;
   group_by(zone, scientific_name) |&gt;
@@ -735,6 +738,7 @@ p_comp</code></pre>
        p_comp, width = 8, height = 5, dpi = 300)</code></pre>
 <p>Bar graph: mean catch ± SE by zone</p>
 <pre class="r"><code># Uses the Phase 4 summary table, so the figure matches the table exactly.
+# Figure 3
 p_bar &lt;- summary_table |&gt;
   filter(!is.na(zone)) |&gt;
   mutate(species_label = make_label(scientific_name)) |&gt;
@@ -759,6 +763,7 @@ p_bar</code></pre>
 <pre class="r"><code># Confirms the zones really differ in water quality, which supports the
 # salinity-gradient interpretation. Uses all 15-minute readings, with the
 # -999 errors already converted to NA.
+# Figure 4 
 p_env &lt;- sonde_data |&gt;
   left_join(select(meta_data, site, zone), by = &quot;site&quot;) |&gt;
   filter(!is.na(zone)) |&gt;
