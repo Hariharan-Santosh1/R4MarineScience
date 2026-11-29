@@ -36,7 +36,7 @@ catch_log <- excel_sheets(catch_path) |>
   map_dfr(\(s) read_excel(catch_path, sheet = s, col_types = "text"),
           .id = "tab")
 
-# Create the output folders if they don't exist yet
+# Create the output folders if they don't exist yet (if required )
 dir.create(here("Output", "Tables"),  recursive = TRUE, showWarnings = FALSE)
 dir.create(here("Output", "Figures"), recursive = TRUE, showWarnings = FALSE)
 ```
@@ -146,6 +146,7 @@ Phase 4: Statistical extraction
 
 ```{r}
 # Deliverables list SD, Phase 4 asks for SE, so both are calculated
+# Table 1 
 se <- function(x) sd(x, na.rm = TRUE) / sqrt(sum(!is.na(x)))
 
 summary_table <- master |>
@@ -182,6 +183,7 @@ Phase 5: Visual communication
 ```{r, fig.width=10, fig.height=7}
 # Facet labels as plotmath: italic genus/species, upright "spp."
 # e.g. 'italic("Acanthopagrus")~"spp."'
+# Figure 1 
 make_label <- function(x) {
   if_else(str_detect(x, " spp\\.$"),
           paste0('italic("', str_remove(x, " spp\\.$"), '")~"spp."'),
@@ -215,6 +217,7 @@ Stacked bar: assemblage composition by zone
 ```{r, fig.width=8, fig.height=5}
 # Proportion of the total catch made up by each taxon in each zone.
 # Shows how the community shifts rather than how each species changes alone.
+# Figure 2 
 p_comp <- master |>
   filter(!is.na(zone)) |>
   group_by(zone, scientific_name) |>
@@ -238,6 +241,7 @@ Bar graph: mean catch ± SE by zone
 
 ```{r, fig.width=10, fig.height=7}
 # Uses the Phase 4 summary table, so the figure matches the table exactly.
+# Figure 3
 p_bar <- summary_table |>
   filter(!is.na(zone)) |>
   mutate(species_label = make_label(scientific_name)) |>
@@ -265,6 +269,7 @@ Environmental context: water quality by zone
 # Confirms the zones really differ in water quality, which supports the
 # salinity-gradient interpretation. Uses all 15-minute readings, with the
 # -999 errors already converted to NA.
+# Figure 4 
 p_env <- sonde_data |>
   left_join(select(meta_data, site, zone), by = "site") |>
   filter(!is.na(zone)) |>
@@ -288,5 +293,3 @@ p_env
 ggsave(here("Output", "Figures", "water_quality_by_zone.png"),
        p_env, width = 10, height = 5, dpi = 300)
 ```
-
-
