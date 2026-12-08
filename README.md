@@ -38,6 +38,16 @@ R4MarineScience/
 │   ├── diw_sensor.R                      # Sensor data script
 │   └── workhop1_4.qmd                    # Workshop 1 to 4 notes and exercises (Quarto)
 ├── data/                                 # Input datasets used in the workshops
+│   ├── workshop1/
+│   │   ├── acoustic_telemetry_stream.txt
+│   │   ├── fish_catch_data.xlsx
+│   │   ├── mangrove_survey_raw.csv
+│   │   └── reef_cover_log.csv
+│   └── workshop2/
+│       ├── estuary_catch_log.xlsx
+│       ├── estuary_metadata.csv
+│       ├── estuary_sonde_data.csv
+│       └── species_dictionary.csv
 ├── Output/
 │   ├── Figures/
 │   │   ├── abundance_vs_salinity.png
@@ -55,9 +65,10 @@ R4MarineScience/
 |---|---|
 | [`code/`](code/) | R Markdown, Quarto and R scripts for the workshops |
 | [`data/`](data/) | Raw input datasets (never edited by hand) |
+| [`data/workshop1/`](data/workshop1/) | Workshop 1 datasets: acoustic telemetry, fish catch, mangrove survey and reef cover |
+| [`data/workshop2/`](data/workshop2/) | Workshop 2 datasets: estuary catch, metadata, sonde readings and a species dictionary |
 | [`Output/Figures/`](Output/Figures/) | Figures produced by the analysis |
 | [`Output/Tables/`](Output/Tables/) | Cleaned and summarised tables saved as CSV |
-
 ---
 
 ## **Portfolio and project links**
