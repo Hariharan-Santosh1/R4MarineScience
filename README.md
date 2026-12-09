@@ -10,9 +10,9 @@ Code, data and outputs from my R workshops: turning messy ecological records int
 
 1. [About this repository](#about-this-repository)
 2. [Repository structure](#repository-structure)
-3. [Portfolio and project links](#portfolio-and-project-links)
-4. [The Keystone Species exercise](#the-keystone-species-exercise)
-5. [Repository structure](#repository-structure)
+3. [Data sources](#data-sources)
+4. [Portfolio and project links](#portfolio-and-project-links)
+5. [The Keystone Species exercise](#the-keystone-species-exercise)
 6. [Figures](#figures)
 7. [Output tables](#output-tables)
 8. [Get in touch](#get-in-touch)
@@ -36,7 +36,7 @@ R4MarineScience/
 │   ├── Keystone_Species_Exercise.html    # Rendered report
 │   ├── W2_FinalEx.qmd                    # Workshop 2 final exercise (Quarto)
 │   ├── diw_sensor.R                      # Sensor data script
-│   └── workhop1_4.qmd                    # Workshop 1 to 4 notes and exercises (Quarto)
+│   └── workshop1_4.qmd                   # Workshop 1 to 4 notes and exercises (Quarto)
 ├── data/                                 # Input datasets used in the workshops
 │   ├── workshop1/
 │   │   ├── acoustic_telemetry_stream.txt
@@ -63,25 +63,30 @@ R4MarineScience/
 
 | **Path** | **What it is** |
 |---|---|
-| [`code/`](code/) | R Markdown, Quarto and R scripts for the workshops |
-| [`data/`](data/) | Raw input datasets (never edited by hand) |
-| [`data/workshop1/`](data/workshop1/) | Workshop 1 datasets: acoustic telemetry, fish catch, mangrove survey and reef cover |
-| [`data/workshop2/`](data/workshop2/) | Workshop 2 datasets: estuary catch, metadata, sonde readings and a species dictionary |
-| [`Output/Figures/`](Output/Figures/) | Figures produced by the analysis |
-| [`Output/Tables/`](Output/Tables/) | Cleaned and summarised tables saved as CSV |
+| [`code/`](https://github.com/Hariharan-Santosh1/R4MarineScience/blob/main/code) | R Markdown, Quarto and R scripts for the workshops |
+| [`data/`](https://github.com/Hariharan-Santosh1/R4MarineScience/blob/main/data) | Raw input datasets (never edited by hand) |
+| [`data/workshop1/`](https://github.com/Hariharan-Santosh1/R4MarineScience/blob/main/data/workshop1) | Workshop 1 datasets: acoustic telemetry, fish catch, mangrove survey and reef cover |
+| [`data/workshop2/`](https://github.com/Hariharan-Santosh1/R4MarineScience/blob/main/data/workshop2) | Workshop 2 datasets: estuary catch, metadata, sonde readings and a species dictionary |
+| [`Output/Figures/`](https://github.com/Hariharan-Santosh1/R4MarineScience/blob/main/Output/Figures) | Figures produced by the analysis |
+| [`Output/Tables/`](https://github.com/Hariharan-Santosh1/R4MarineScience/blob/main/Output/Tables) | Cleaned and summarised tables saved as CSV |
+
+---
+
+## **Data sources**
+
+The datasets in `data/` were supplied for the MB5370 workshops and are kept exactly as received. Workshop 1 covers acoustic telemetry, fish catch, mangrove survey and reef cover records. Workshop 2 covers estuary catch records, site metadata, sonde (water quality sensor) readings and a species dictionary, which are the data used in the Keystone Species exercise below.
+
 ---
 
 ## **Portfolio and project links**
 
-<!-- Update any link below if a page address changes. -->
-
 | **Where** | **Link** |
 |---|---|
-| 📘 **Keystone Species page (ePortfolio)** | [sites.google.com/view/hariharansantosh/data-wrangling-in-r/keystone-species](https://sites.google.com/view/hariharansantosh/data-wrangling-in-r/keystone-species) |
-| 🧹 **Data Wrangling in R (module page)** | [sites.google.com/view/hariharansantosh/data-wrangling-in-r](https://sites.google.com/view/hariharansantosh/data-wrangling-in-r) |
-| 🏠 **ePortfolio home** | [sites.google.com/view/hariharansantosh/home](https://sites.google.com/view/hariharansantosh/home) |
-| 📄 **Rendered code report** | [Keystone_Species_Exercise.html](https://hariharan-santosh1.github.io/R4MarineScience/code/Keystone_Species_Exercise.html) |
-| 💻 **Source code** | [`code/Keystone_Species_Exercise.Rmd`](code/Keystone_Species_Exercise.Rmd) |
+| **Keystone Species page (ePortfolio)** | [sites.google.com/view/hariharansantosh/data-wrangling-in-r/keystone-species](https://sites.google.com/view/hariharansantosh/data-wrangling-in-r/keystone-species) |
+| **Data Wrangling in R (module page)** | [sites.google.com/view/hariharansantosh/data-wrangling-in-r](https://sites.google.com/view/hariharansantosh/data-wrangling-in-r) |
+| **ePortfolio home** | [sites.google.com/view/hariharansantosh/home](https://sites.google.com/view/hariharansantosh/home) |
+| **Rendered code report** | [Keystone_Species_Exercise.html](https://hariharan-santosh1.github.io/R4MarineScience/code/Keystone_Species_Exercise.html) |
+| **Source code** | [`code/Keystone_Species_Exercise.Rmd`](https://github.com/Hariharan-Santosh1/R4MarineScience/blob/main/code/Keystone_Species_Exercise.Rmd) |
 
 The ePortfolio page holds the written interpretation (findings, insight, limitations and takeaway). This repository holds the code, data and outputs behind it, so every figure and number can be traced back to the script that made it.
 
@@ -97,12 +102,12 @@ Does salinity structure an estuarine fish community, and which species is the st
 
 Estuary catch, site, species and sonde (water quality sensor) data, covering four fish taxa across four estuary zones (upstream, middle, downstream and marine).
 
-| **Taxon** | **Common context** |
+| **Taxon** | **Notes** |
 |---|---|
 | *Lates calcarifer* | Barramundi |
 | *Platycephalus* spp. | Flathead |
 | *Acanthopagrus* spp. | Bream |
-| *Lates argentimaculatus* | Fish caught in all zones |
+| *Lates argentimaculatus* | Caught in all zones |
 
 ### **Workflow**
 
@@ -138,19 +143,19 @@ The full discussion is on the [ePortfolio page](https://sites.google.com/view/ha
 
 ### **Figure 1: Catch against salinity**
 
-<img src="Output/Figures/abundance_vs_salinity.png" width="700" alt="Catch against salinity for each fish taxon">
+[![Catch against salinity for each fish taxon](https://github.com/Hariharan-Santosh1/R4MarineScience/raw/main/Output/Figures/abundance_vs_salinity.png)](https://github.com/Hariharan-Santosh1/R4MarineScience/blob/main/Output/Figures/abundance_vs_salinity.png)
 
 ### **Figure 2: Composition of the catch by zone**
 
-<img src="Output/Figures/assemblage_composition.png" width="700" alt="Composition of the catch in each estuary zone">
+[![Composition of the catch in each estuary zone](https://github.com/Hariharan-Santosh1/R4MarineScience/raw/main/Output/Figures/assemblage_composition.png)](https://github.com/Hariharan-Santosh1/R4MarineScience/blob/main/Output/Figures/assemblage_composition.png)
 
 ### **Figure 3: Mean catch per sampling event by zone**
 
-<img src="Output/Figures/mean_catch_by_zone.png" width="700" alt="Mean catch per sampling event in each zone">
+[![Mean catch per sampling event in each zone](https://github.com/Hariharan-Santosh1/R4MarineScience/raw/main/Output/Figures/mean_catch_by_zone.png)](https://github.com/Hariharan-Santosh1/R4MarineScience/blob/main/Output/Figures/mean_catch_by_zone.png)
 
 ### **Figure 4: Water quality by zone**
 
-<img src="Output/Figures/water_quality_by_zone.png" width="700" alt="Salinity, temperature and turbidity in each zone">
+[![Salinity, temperature and turbidity in each zone](https://github.com/Hariharan-Santosh1/R4MarineScience/raw/main/Output/Figures/water_quality_by_zone.png)](https://github.com/Hariharan-Santosh1/R4MarineScience/blob/main/Output/Figures/water_quality_by_zone.png)
 
 ---
 
@@ -158,8 +163,8 @@ The full discussion is on the [ePortfolio page](https://sites.google.com/view/ha
 
 | **File** | **Contents** |
 |---|---|
-| [`master_dataset.csv`](Output/Tables/master_dataset.csv) | The single cleaned table built by joining catch, site, species and sonde data |
-| [`summary_table.csv`](Output/Tables/summary_table.csv) | Mean catch and water quality summarised by species and estuary zone |
+| [`master_dataset.csv`](https://github.com/Hariharan-Santosh1/R4MarineScience/blob/main/Output/Tables/master_dataset.csv) | The single cleaned table built by joining catch, site, species and sonde data |
+| [`summary_table.csv`](https://github.com/Hariharan-Santosh1/R4MarineScience/blob/main/Output/Tables/summary_table.csv) | Mean catch and water quality summarised by species and estuary zone |
 
 ---
 
